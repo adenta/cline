@@ -647,6 +647,7 @@ export class Controller {
 		const taskHistory = this.stateManager.getGlobalStateKey("taskHistory")
 		const autoApprovalSettings = this.stateManager.getGlobalStateKey("autoApprovalSettings")
 		const browserSettings = this.stateManager.getGlobalStateKey("browserSettings")
+		const dictationSettings = this.stateManager.getGlobalStateKey("dictationSettings")
 		const focusChainSettings = this.stateManager.getGlobalStateKey("focusChainSettings")
 		const preferredLanguage = this.stateManager.getGlobalStateKey("preferredLanguage")
 		const openaiReasoningEffort = this.stateManager.getGlobalStateKey("openaiReasoningEffort")
@@ -693,6 +694,10 @@ export class Controller {
 		const distinctId = getDistinctId()
 		const version = ExtensionRegistryInfo.version
 
+		// Check if dictation feature flag is enabled
+		const isDictationFeatureEnabled = true
+		// featureFlagsService.getBooleanFlagEnabled(FeatureFlag.DICTATION, true)
+
 		return {
 			version,
 			apiConfiguration,
@@ -702,6 +707,8 @@ export class Controller {
 			checkpointManagerErrorMessage,
 			autoApprovalSettings,
 			browserSettings,
+			dictationSettings,
+			isDictationFeatureEnabled,
 			focusChainSettings,
 			preferredLanguage,
 			openaiReasoningEffort,
